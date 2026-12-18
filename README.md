@@ -71,7 +71,7 @@ class UserLoginProcessor
     {
         $responseData = [ 'message' => 'Bad credentials' ];
 
-        if ($this->appEnv->not(AppEnvironment::PROD)) {             
+        if ($this->appEnv->in([AppEnvironment::DEV, AppEnvironment::TEST])) {
             $responseData[ 'extended_message' ] = $exception->getMessage();
         }
 
@@ -79,6 +79,10 @@ class UserLoginProcessor
     }    
 }
 ```
+
+## Further reading
+
+- [Selecting application behavior by environment](docs/environment-policy.md)
 
 ## Pull requests are always welcome
 [Collaborate with pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
